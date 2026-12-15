@@ -1,11 +1,10 @@
 from lib import *
-from char import char
 W,H=1000,460; LOOP=4.4
 def build():
-    o=[svg_open(W,H,'Pradeep Kumar Maurya — hero','Animated profile hero: viewfinder with a waving illustrated character, typed greeting, gradient name, cycling roles.')]
+    o=[svg_open(W,H,'Pradeep Kumar Maurya — hero','Animated profile hero: viewfinder with an illustrated developer holding a laptop, typed greeting, gradient name, cycling roles.')]
     o.append(card('h',0,0,W,H,28)); 
     # --- gradients / masks
-    o.append(f'<defs><radialGradient id="vig" cx=".5" cy=".5" r=".56"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>'
+    o.append(f'<defs><radialGradient id="vig" cx=".5" cy=".48" r=".56"><stop offset="0" stop-color="#fff"/><stop offset=".74" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>'
       f'<mask id="vm" maskUnits="userSpaceOnUse" x="592" y="44" width="352" height="372"><rect x="592" y="44" width="352" height="372" fill="url(#vig)"/></mask>'
       f'<linearGradient id="ng" gradientUnits="userSpaceOnUse" x1="52" y1="0" x2="552" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="{CY}"/><stop offset=".33" stop-color="{VI}"/><stop offset=".66" stop-color="{PK}"/><stop offset="1" stop-color="{CY}"/>'
       f'<animateTransform attributeName="gradientTransform" type="translate" values="0 0;500 0" dur="7s" begin="0s" repeatCount="indefinite"/></linearGradient>'
@@ -38,23 +37,22 @@ def build():
         mg.append(sicon(ic,x,380,17,CY,1.8)+tx(x+24,393.5,t,12.5,TXT,'m')); x+=24+len(t)*7.5+26
     mg.append('</g>'); o.append(''.join(mg))
     o.append(f'<g class="up" style="animation-delay:2.1s">{tx(52,424,"github.com/"+P["user"],11.5,DIM,"m")}</g>')
-    # --- VIEWFINDER (stand-in animation: illustrated character waving)
-    s=.88; tx_,ty_=664,45.4
+    # --- VIEWFINDER (illustrated developer holding laptop)
     o.append('<g class="fade" style="animation-delay:.3s">')
     o.append(f'<g mask="url(#vm)"><rect x="592" y="44" width="352" height="372" fill="url(#stage)"/>'
-      f'<ellipse cx="768" cy="392" rx="120" ry="12" fill="{CY}" opacity=".12"/>'
-      f'<g>{smil("opacity","0;1;1;0","0;.05;.91;1",LOOP)}<g transform="translate({tx_} {ty_}) scale({s})">'
-      f'<g>{char("wave","anim",LOOP)}<animateTransform attributeName="transform" type="translate" values="0 0;0 -1.8;0 0" dur="1.4s" begin="0s" repeatCount="indefinite"/></g></g></g></g>')
+      f'<g>{smil("opacity","0;1;1;0","0;.05;.91;1",LOOP)}<g>'
+      f'<image x="634" y="58" width="268" height="356" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/png;base64,{b64(D+"/hero.png")}"/>'
+      f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="2.4s" begin="0s" repeatCount="indefinite"/></g></g></g>')
     # thirds
     o.append(f'<g stroke="#fff" stroke-opacity=".06">'+''.join(f'<path d="M{592+352*i/3:.1f} 44V416"/>' for i in (1,2))+''.join(f'<path d="M592 {44+372*i/3:.1f}H944"/>' for i in (1,2))+'</g>')
     # focus box on face
-    o.append(f'<g fill="none" stroke="{CY}" stroke-width="1.5" stroke-linecap="round"><path d="M726 90V80H736M786 80H796V90M796 150V160H786M736 160H726V150"/>'
+    o.append(f'<g fill="none" stroke="{CY}" stroke-width="1.5" stroke-linecap="round"><path d="M722 110V100H732M794 100H804V110M804 172V182H794M732 182H722V172"/>'
              f'<animate attributeName="stroke-opacity" values=".9;.25;.9" dur="1.6s" begin="0s" repeatCount="indefinite"/></g>')
     # brackets
     for i,(d,c) in enumerate([("M592 76V44H624",CY),("M912 44H944V76",VI),("M944 384V416H912",PK),("M624 416H592V384",VI)]):
         o.append(f'<path class="draw" d="{d}" fill="none" stroke="{c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:{.6+i*.12}s"/>')
     o.append(f'<circle cx="618" cy="68" r="4.5" fill="{PK}">{smil("opacity","1;1;0;0","0;.5;.5;1",1.1,"calcMode=\"discrete\"")}</circle>'+tx(630,72,'REC',11,PK,'m md'))
-    o.append(tx(920,72,'wave_take_01.mp4',11,MUT,'m',anchor='end'))
+    o.append(tx(920,72,'hero_take_01.mp4',11,MUT,'m',anchor='end'))
     o.append(f'<rect x="616" y="394" width="304" height="4" rx="2" fill="#fff" fill-opacity=".12"/>'
              f'<rect x="616" y="394" width="304" height="4" rx="2" fill="url(#aur)">{smil("width","0;304;304","0;.909;1",LOOP)}</rect>'
              f'<circle cx="920" cy="396" r="5" fill="#fff">{smil("cx","616;920;920","0;.909;1",LOOP)}</circle>')
