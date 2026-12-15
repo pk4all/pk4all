@@ -52,7 +52,6 @@ def build():
     for i,(d,c) in enumerate([("M592 76V44H624",CY),("M912 44H944V76",VI),("M944 384V416H912",PK),("M624 416H592V384",VI)]):
         o.append(f'<path class="draw" d="{d}" fill="none" stroke="{c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:{.6+i*.12}s"/>')
     o.append(f'<circle cx="618" cy="68" r="4.5" fill="{PK}">{smil("opacity","1;1;0;0","0;.5;.5;1",1.1,"calcMode=\"discrete\"")}</circle>'+tx(630,72,'REC',11,PK,'m md'))
-    o.append(tx(920,72,'hero_take_01.mp4',11,MUT,'m',anchor='end'))
     o.append(f'<rect x="616" y="394" width="304" height="4" rx="2" fill="#fff" fill-opacity=".12"/>'
              f'<rect x="616" y="394" width="304" height="4" rx="2" fill="url(#aur)">{smil("width","0;304;304","0;.909;1",LOOP)}</rect>'
              f'<circle cx="920" cy="396" r="5" fill="#fff">{smil("cx","616;920;920","0;.909;1",LOOP)}</circle>')
