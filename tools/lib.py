@@ -6,7 +6,7 @@ ICONS={k.lower():v for k,v in json.load(open(f'{D}/icons.json')).items()}
 CY,VI,PK='#22d3ee','#a78bfa','#f472b6'
 BG='#0d0e16'; TXT='#e7e9f3'; MUT='#8b90a8'; DIM='#565b75'
 P=dict(name='Pradeep Kumar Maurya',first='Pradeep Kumar',last='Maurya',role='Principal Software Engineer',
-       user='pkprop',email='mauryapradeep2025@gmail.com',city='Delhi NCR, India',company='PropertyXpo',
+       user='pk4all',email='mauryapradeep2025@gmail.com',city='Delhi NCR, India',company='PropertyXpo',
        linkedin='linkedin.com/in/pkm4u')
 
 def font_css():

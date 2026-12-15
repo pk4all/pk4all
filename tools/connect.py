@@ -1,20 +1,19 @@
 from lib import *
-from char import char
 W,H=1000,440
 def build():
     o=[svg_open(W,H,'Connect','Pointing illustrated character beside link cards for email, LinkedIn, GitHub and IndexMyself.',
         '.tw{animation:tw 2.4s ease-in-out infinite alternate}@keyframes tw{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1)}}.tw{transform-box:fill-box;transform-origin:center}')]
     o.append(card('c',0,0,W,H,28))
     o.append(f'<defs><radialGradient id="spot"><stop offset="0" stop-color="{VI}" stop-opacity=".35"/><stop offset="1" stop-color="{VI}" stop-opacity="0"/></radialGradient></defs>')
-    o.append(f'<circle cx="190" cy="210" r="190" fill="url(#spot)" class="fade"/><ellipse cx="180" cy="408" rx="96" ry="10" fill="{CY}" opacity=".14"/>')
-    o.append(f'<g class="up" style="animation-delay:.2s"><g transform="translate(66 20)"><g>{char("point","wink")}<animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="2.4s" begin="0s" repeatCount="indefinite"/></g></g></g>')
+    o.append(f'<circle cx="196" cy="216" r="190" fill="url(#spot)" class="fade"/><ellipse cx="196" cy="414" rx="112" ry="10" fill="{CY}" opacity=".14"/>')
+    o.append(f'<g class="up" style="animation-delay:.2s"><g><image x="72" y="20" width="248" height="396" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/png;base64,{b64(D+"/connect.png")}"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="2.4s" begin="0s" repeatCount="indefinite"/></g></g>')
     # bubble
-    o.append(f'<g class="pop" style="animation-delay:1.1s"><rect x="236" y="34" width="92" height="34" rx="17" fill="#0d0e16" stroke="{PK}" stroke-opacity=".8"/><path d="M252 68L246 82L266 68Z" fill="#0d0e16" stroke="{PK}" stroke-opacity=".8" stroke-linejoin="round"/>'
+    o.append(f'<g class="pop" style="animation-delay:1.1s"><rect x="236" y="34" width="92" height="34" rx="17" fill="#0d0e16" stroke="{PK}" stroke-opacity=".8"/><path d="M252 68L240 82L266 68Z" fill="#0d0e16" stroke="{PK}" stroke-opacity=".8" stroke-linejoin="round"/>'
              f'<rect x="248" y="66" width="22" height="3" fill="#0d0e16"/>'+tx(282,56,'say hi!',13,PK,'m md',anchor='middle')+'</g>')
     # sparkles
     def sp(x,y,r,c,d):
         return f'<path class="tw" style="animation-delay:{d}s" d="M{x} {y-r}Q{x} {y} {x+r} {y}Q{x} {y} {x} {y+r}Q{x} {y} {x-r} {y}Q{x} {y} {x} {y-r}Z" fill="{c}" stroke="{c}" stroke-width="2" stroke-linejoin="round"/>'
-    o.append(sp(50,70,9,CY,0)+sp(330,300,8,PK,.8)+sp(34,300,6,VI,1.5)+sp(350,150,7,CY,.4))
+    o.append(sp(46,70,9,CY,0)+sp(346,300,8,PK,.8)+sp(34,300,6,VI,1.5)+sp(346,145,7,CY,.4))
     # headline
     o.append(f'<g class="up" style="animation-delay:.3s">{tx(404,56,"// let’s connect",12,CY,"m md")}</g>')
     o.append(f'<g class="up" style="animation-delay:.4s">{tx(402,100,"Let’s build something",34,TXT,"b")}<text x="402" y="140" font-size="34" fill="url(#aur2)" class="b">worth shipping.</text></g>')

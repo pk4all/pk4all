@@ -49,6 +49,6 @@
 <p align="center">
   <a href="mailto:mauryapradeep2025@gmail.com">Email</a> ·
   <a href="https://linkedin.com/in/pkm4u">LinkedIn</a> ·
-  <a href="https://github.com/pkprop">GitHub</a> ·
+  <a href="https://github.com/pk4all/">GitHub</a> ·
   <a href="https://indexmyself.com">IndexMyself</a>
 </p>
